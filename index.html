@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mail Club</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Вам пришло письмо!</h1>
+
+    <div class="mail-box-container">
+      <img class="mail-box" src="images/Mail_box.png" alt="Mail Box" />
+
+      <span class="mail-label"
+        >Ma<span class="letter-i">i</span><span class="letter-l">l</span></span
+      >
+
+      <img src="images/letter.png" alt="Получить письмо" class="small_letter" />
+    </div>
+
+    <div class="clouds">
+      <div class="main_clouds">
+        <img
+          src="images/Main Cloud v1.png"
+          alt="Главное облако (маленькое)"
+          class="main_cloud_v1"
+        />
+        <img
+          src="images/Main Cloud v2.png"
+          alt="Главное облако (среднее)"
+          class="main_cloud_v2"
+        />
+        <img
+          src="images/Main Cloud v3.png"
+          alt="Главное облако (маленькое)"
+          class="main_cloud_v3"
+        />
+      </div>
+
+      <img
+        src="images/Small Cloud left.png"
+        alt="Облако слева"
+        class="small_cloud_left"
+      />
+      <img
+        src="images/Cloud medium left.png"
+        alt="Облако среднее слева"
+        class="medium_cloud_left"
+      />
+
+      <img
+        src="images/Small Cloud right.png"
+        alt="Облако справа"
+        class="small_cloud_right"
+      />
+      <img
+        src="images/Cloud medium right.png"
+        alt="Облако среднее справа"
+        class="medium_cloud_right"
+      />
+    </div>
+
+    <div class="stars-container">
+      <img src="images/Stars v1.png" alt="Звезды" class="stars" />
+    </div>
+
+    <div class="Envelope">
+      <img
+        src="images/Envelope_close.png"
+        alt="Конверт закрытый"
+        class="envelope_close"
+      />
+
+      <div class="envelope_open">
+        <img
+          src="images/Open_Envelope_back.png"
+          alt="Задняя часть конверта"
+          class="envelope_back"
+        />
+        <div class="main_letter-container">
+          <img src="images/Main Letter.png" alt="Письмо" class="main_letter" />
+
+          <button
+            class="letter_hitbox"
+            type="button"
+            aria-label="Достать письмо"
+          ></button>
+
+          <div class="letter_content">
+            <p class="letter_message">Здесь будет послание!</p>
+            <p class="song_label">Песня сегодняшнего дня</p>
+            <p class="letter_song">Здесь будет песня</p>
+          </div>
+
+          <button class="letter_button" type="button">Спасибо ♥</button>
+        </div>
+
+        <img
+          src="images/Open_Envelope_front.png"
+          alt="Передняя часть конверта"
+          class="envelope_front"
+        />
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
