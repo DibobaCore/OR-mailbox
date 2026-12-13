@@ -26,6 +26,8 @@ const letterContent = document.querySelector(".letter_content");
 
 const letterMessage = document.querySelector(".letter_message");
 const letterSong = document.querySelector(".letter_song");
+const songLabel = document.querySelector(".song_label");
+let copyTimeout;
 
 const messages = [
   {
@@ -91,6 +93,7 @@ const messages = [
 ];
 
 const letterButton = document.querySelector(".letter_button");
+const readButton = document.querySelector(".read_button");
 
 const heading = document.querySelector("h1");
 
@@ -200,6 +203,7 @@ letterHitbox.addEventListener("click", () => {
   letterHitbox.disabled = true;
   letterHitbox.style.display = "none";
 
+  localStorage.setItem("letterIndex", randomIndex);
   localStorage.setItem("letterRead", new Date().toLocaleDateString("ru-RU"));
 
   setTimeout(() => {
@@ -215,20 +219,71 @@ letterHitbox.addEventListener("click", () => {
   }, 1600);
 });
 
-const randomIndex = Math.floor(Math.random() * messages.length);
+const savedIndex = localStorage.getItem("letterIndex");
+
+let randomIndex;
+
+if (letterRead === today && savedIndex !== null) {
+  randomIndex = Number(savedIndex);
+} else {
+  randomIndex = Math.floor(Math.random() * messages.length);
+}
 
 letterMessage.textContent = messages[randomIndex].text;
 letterSong.textContent = `Olivia Rodrigo — ${messages[randomIndex].song}`;
+
+letterSong.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(letterSong.textContent);
+
+    songLabel.textContent = "Скопировано!";
+
+    clearTimeout(copyTimeout);
+
+    copyTimeout = setTimeout(() => {
+      songLabel.textContent = "Песня сегодняшнего дня";
+    }, 2000);
+  } catch (error) {
+    console.error("Не удалось скопировать песню:", error);
+  }
+});
+readButton.addEventListener("click", () => {
+  readButton.classList.remove("is-visible");
+  mailBox.classList.add("is-faded");
+  mailboxEmpty = false;
+
+  openEnvelope.classList.add("is-visible", "is-rereading");
+
+  letterHitbox.style.display = "none";
+
+  letterContainer.classList.add("is-lifted", "is-centered", "is-closing");
+
+  letterContent.classList.add("is-visible");
+
+  letterButton.textContent = "Закрыть";
+  letterButton.style.display = "none";
+
+  void letterContainer.offsetWidth;
+
+  letterContainer.classList.remove("is-closing");
+
+  setTimeout(() => {
+    letterButton.style.display = "";
+  }, 500);
+});
 
 letterButton.addEventListener("click", () => {
   letterButton.style.display = "none";
   letterContainer.classList.add("is-closing");
 
   setTimeout(() => {
+    openEnvelope.classList.remove("is-visible", "is-rereading");
+    letterContent.classList.remove("is-visible");
     clearInterval(starInterval);
     stars.classList.remove("is-visible");
     mailBox.classList.remove("is-faded");
     heading.textContent = "Увидимся завтра!";
+    readButton.classList.add("is-visible");
     mailboxEmpty = true;
   }, 500);
 });
@@ -236,6 +291,11 @@ letterButton.addEventListener("click", () => {
 if (letterRead === today) {
   smallletter.style.display = "none";
   heading.textContent = "Увидимся завтра!";
+
+  if (savedIndex !== null) {
+    readButton.classList.add("is-visible");
+  }
+
   mailboxEmpty = true;
 }
 

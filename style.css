@@ -301,6 +301,9 @@ h1 {
   display: none;
   pointer-events: none;
   container-type: inline-size;
+  transition:
+    top 0.5s steps(10),
+    width 0.5s steps(10);
 }
 
 .envelope_open.is-visible {
@@ -376,10 +379,21 @@ h1 {
 }
 
 .letter_song {
+  font-family: inherit;
   font-size: 1.3cqw;
   line-height: 1.6;
   margin-top: 0;
   color: #e588d7;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  pointer-events: none;
+}
+
+.letter_content.is-visible .letter_song {
+  pointer-events: auto;
 }
 
 .letter_button {
@@ -412,4 +426,73 @@ h1 {
 .main_letter-container.is-closing {
   transform: translateY(100vh);
   transition: transform 0.5s steps(10);
+}
+
+.read_button {
+  display: none;
+  align-self: center;
+  background-color: #e2c9ed;
+  color: #7953ad;
+  border: 2px solid #7953ad;
+  font-family: inherit;
+  font-size: clamp(10px, 1.2vw, 16px);
+  padding: 10px 14px;
+  cursor: pointer;
+  box-shadow: 3px 3px #7953ad;
+}
+
+.read_button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.read_button.is-visible {
+  display: block;
+}
+
+.envelope_open.is-rereading .envelope_back,
+.envelope_open.is-rereading .envelope_front {
+  display: none;
+}
+
+/* Mobile version */
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .main_clouds img {
+    width: 80vw;
+    top: calc(97vh - var(--mailbox-height) * 0.55);
+  }
+
+  .stars {
+    width: 72vw;
+    top: calc(97vh - var(--mailbox-height) * 0.55);
+  }
+
+  .small_cloud_left {
+    top: calc(97vh - var(--mailbox-height) * 0.4);
+    left: 30%;
+  }
+
+  .medium_cloud_left {
+    top: calc(97vh - var(--mailbox-height) * 0.75);
+    left: 35%;
+    transform: translate(-50%, -50%);
+  }
+
+  .small_cloud_right {
+    top: calc(97vh - var(--mailbox-height) * 0.45);
+    left: 70%;
+  }
+
+  .medium_cloud_right {
+    top: calc(97vh - var(--mailbox-height) * 0.7);
+    left: 65%;
+    right: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  .envelope_open:has(.main_letter-container.is-centered) {
+    top: 50%;
+    width: min(125vw, 95dvh);
+  }
 }
