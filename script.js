@@ -282,7 +282,7 @@ letterButton.addEventListener("click", () => {
     clearInterval(starInterval);
     stars.classList.remove("is-visible");
     mailBox.classList.remove("is-faded");
-    heading.textContent = "Увидимся завтра!";
+    heading.textContent = "Возвращайся! ♥";
     readButton.classList.add("is-visible");
     mailboxEmpty = true;
   }, 500);
@@ -290,7 +290,7 @@ letterButton.addEventListener("click", () => {
 
 if (letterRead === today) {
   smallletter.style.display = "none";
-  heading.textContent = "Возвращайся";
+  heading.textContent = "Возвращайся! ♥";
 
   if (savedIndex !== null) {
     readButton.classList.add("is-visible");
